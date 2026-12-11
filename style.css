@@ -1,0 +1,117 @@
+:root {
+  --bg-center: #211a17;
+  --bg-mid: #14100f;
+  --bg-edge: #090707;
+  --amber: #f4bf69;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 48%,
+    var(--bg-center) 0%,
+    var(--bg-mid) 48%,
+    var(--bg-edge) 100%
+  );
+  color: #f3e7d5;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-root {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.scene-root:active {
+  cursor: grabbing;
+}
+
+.scene-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: fixed;
+  left: 50%;
+  bottom: max(36px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cf-link {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 191, 105, 0.32);
+  background: rgba(24, 20, 22, 0.72);
+  backdrop-filter: blur(8px);
+  color: #f3e7d5;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cf-link:hover,
+.cf-link:focus-visible {
+  border-color: rgba(244, 191, 105, 0.75);
+  background: rgba(244, 191, 105, 0.14);
+  color: #ffe6b0;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.cf-icon {
+  color: #f4bf69;
+  flex-shrink: 0;
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--amber);
+  background: var(--bg-mid);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+
+.noscript a {
+  color: #f3e7d5;
+}
